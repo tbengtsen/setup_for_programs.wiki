@@ -40,7 +40,7 @@ Adding an .inputrc in your local/server homefolder will increase your efficieny:
   
 
    
-[[Category:KLL]]
+
 Here is a suggestion for content. This will among other things enable case-insensitive tabbing and using the up-arrow will show last similar command from history:   
 <syntaxhighlight lang="bash">
 set bell-style visible
@@ -99,27 +99,26 @@ First setup a proxy in your ssh configuration files:
 You can just create it if it is not already there. In this file you can set
 up aliases that will forward you directly to the servers:
 
-# Setup direct access to tyche, nike, and scylla  
+# Setup direct access to remote-servers
 In your config file add:  
 <syntaxhighlight lang="bash">
-Host tyche tyche.binf.ku.dk nike nike.binf.ku.dk scylla scylla.binf.ku.dk  
+Host <name> <remote-server>
 
-ProxyCommand ssh -q login.binf.ku.dk "nc -w 1 %h %p"
+ProxyCommand ssh -q <proxy-server> "nc -w 1 %h %p"
 </syntaxhighlight>
   
-It is also possible to add a similar ProxyCommmand to ssh directly to DeiC/fend via the binf servers:   
+It is also possible to add a similar ProxyCommmand to ssh directly to  
 <syntaxhighlight lang="bash">
-Host fend fend02.hpc.ku.dk
-     Hostname fend02.hpc.ku.dk
-     ProxyCommand ssh -q login.binf.ku.dk nc -q0 fend02.hpc.ku.dk 22
+Host  <name> <remote-server>
+     Hostname <remote-server>
+     ProxyCommand ssh -q <proxy-server> nc -q0 <remote-server> 22
 </syntaxhighlight>
 
 After adding this to your configuration, you can ssh directly to the servers
-mentioned under Host, and it will automatically ssh through login.binf.ku.dk
+mentioned under Host, and it will automatically ssh through the <proxy-server> 
 to these hosts. This also works with scp. So, for instance it is possible to:
-    ssh tyche
-or
-    scp nike:/storage0/wb/simulations/acbp/cs_profasi/initial_0.pdb .
+
+    scp <name>:path/filename .
 
 In addition, you can specify that ssh connections should always use X-forwarding,
 and to compress all data:
