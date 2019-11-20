@@ -1,0 +1,47 @@
+== Set Up  ==
+
+1)  Ensure you have Jupyter installed on the remoter server. It comes with Anaconda, so just install Anaconda or use mine at:
+ <pre>/home/bengtsen/.local/bin/jupyter # at nike
+/groups/sbinlab/bengtsen/anaconda2/bin/jupyter # at fend </pre>
+
+
+
+2)  Open jupyter at nike(or fend) by:
+
+<pre>nike$ jupyter notebook --no-browser –-port=8887</pre>
+
+This will additional print a token you will need in 5)
+
+
+
+3)  At your local laptop create a tunnel (This must be open when running jupyter) :
+
+<pre>local$ ssh -N -L 8158:localhost:8887 nike </pre>
+
+if this does not work, its likely because someone else on the server is using the same port number, i.e. 8887. Instead, jupyter will automatically have opened in another port on the server, and let you know about it. Read the terminal output on you server from 2) and write that number  instead, here explemplified by XXXX :  
+
+<pre>local$ ssh -N -L 8158:localhost:XXXX nike </pre>
+
+4) Open jupyter on your local laptop in your browser by writing the address:
+
+<pre>http://localhost:8158/tree? </pre>
+
+
+
+5) Logging in at the browser the first time, you will be asked  for a password/token,  which is printed in the terminal at nike(or fend) when you open jupyter in 2) 
+
+
+
+== Password instead of token ==
+
+
+If you get tired of copying a token, set a password by typing the following in the command line at the remote server:
+ <pre>nike$ jupyter notebook password</pre>
+
+
+== Problems ==
+
+If the browser doesnt recognise the website: -> check that you are logged into the same remote server both in where you start the notebook and where you tunnel from. 
+
+
+
