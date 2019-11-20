@@ -1,0 +1,67 @@
+== Tips and tricks to Jupyter  ==
+To use jupyter as a lab notebook, it is smart having all plots shown on the page, under the cell with the plotting command. Thus, in the beginning of your notebook page, e.g first cell, write the following line (the % is important, its jupyter specific and is called a magic) : 
+
+<pre>%matplotlib inline</pre>
+
+In addition you can set how the notebook show plots globally:
+<pre>
+import matplotlib.pyplot as plt
+params = {'legend.fontsize': 'x-large',
+          'figure.figsize': (15, 10),
+         'axes.labelsize': 'x-large',
+         'axes.titlesize':'x-large',
+         'xtick.labelsize':'x-large',
+         'ytick.labelsize':'x-large' }
+
+plt.rcParams.update(params)
+</pre>
+
+
+To make the notebook look nicer, write the following two lines. 
+<pre>import warnings
+warnings.filterwarnings('ignore') # make the notebook nicer</pre>
+
+
+
+If you want mulitple plots shown after a cell, jupyter will compress then into a scrolling window. If you want them all to be shown at once use the following command. 
+OBS! Its important it is written in its own separate cell. 
+<pre>
+%%javascript
+IPython.OutputArea.auto_scroll_threshold = 9999;</pre>
+
+
+Jupyter works different than a script, it remembers variables even though you deleted them and ran the cell. It only resets the variables, if you restart the notebook. However, you can run the following command to reset, delete all variables stored in the jupyter memory. OBS! Its important it is written in its own separate cell.  
+
+<pre>%reset</pre>
+
+== Showing molecules and trajectories in jupyter  ==
+Alexander Rose has developed a cool web interface for visualising molecules. It is used in connection with a python molecular trajectory reader such as MDTraj, MDAnalysis, or Molpx. 
+Here is an example: 
+<pre>
+import mdtraj as md
+import nglview as nv
+
+top = 'topol.gro'  # can also be a pdb
+sim_trj = 'traj.xtc' # can be multiple formats.
+trj = md.load(sim_traj, top=top) # loads the xtc with the topology.
+
+view = nv.show_mdtraj( trj ) # create view in NGL 
+view.add_representation('cartoon', selection='protein', color='blue')
+
+#show a specific frame of the trajectory:
+frame = 125 
+view.add_trajectory ( trj [frame] )
+view.clear_representations(component=1) # remove default representation
+view.add_representation( repr_type='rope', color='red', opacity=0.25, component=1) #add representation to frame. 
+
+
+view #show the trajectory
+
+</pre>
+
+If you need any other help visualizing, just ask me, Tone. 
+
+
+</pre>
+
+
