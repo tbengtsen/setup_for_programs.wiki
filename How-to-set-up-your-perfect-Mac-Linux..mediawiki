@@ -1,0 +1,141 @@
+Page created By Frederikke Isa Marin - setup apps by Tone and Maher
+
+= Apps to get for ease of use =
+==Best Terminal==
+
+  iTerm2
+
+Voted the number 1 terminal in the Tone's office many years in a row.       
+ https://www.iterm2.com
+
+==Layout (Desktop/window management)== 
+    
+  Totalspaces2  
+
+Strongly recommended for organising multiple desktops      
+  https://totalspaces.binaryage.com
+
+----
+
+  Spectacle
+An excellent window manager.   
+  https://github.com/eczarny/spectacle    
+
+----
+
+  
+P.S. Tone would like it known that these are her settings and app-discoveries (and not Maher's)
+
+==Better Clipboard==
+
+Install Jumpcut, which provides ''"clipboard buffering" — that is, access to text that you've cut or copied, even if you've subsequently cut or copied something else. The goal of Jumpcut's interface is to provide quick, natural, intuitive access to your clipboard's history'':
+
+    http://jumpcut.sourceforge.net
+
+= Stuff to add in your terminal = 
+==.inputrc==
+Adding an .inputrc in your local/server homefolder will increase your efficieny:   
+ 
+  touch ~/.inputrc
+  
+
+   
+[[Category:KLL]]
+Here is a suggestion for content. This will among other things enable case-insensitive tabbing and using the up-arrow will show last similar command from history:   
+<syntaxhighlight lang="bash">
+set bell-style visible
+set horizontal-scroll-mode off
+
+set meta-flag on
+set convert-meta on
+set output-meta on
+set input-meta on
+
+#case insensitive when tapping
+set completion-ignore-case On
+
+"\e[3~":delete-char
+"\C-[[D":        backward-char
+"\C-[[C":        forward-char
+"\e[1;3D":backward-word
+"\e[1;3C":forward-word
+"\e[1;9D":backward-word
+"\e[1;9C":forward-word
+"\M-\C-[[D":        backward-word
+"\M-\C-[[C":        forward-word
+"\M-[A":        history-search-backward
+"\M-[B":        history-search-forward
+"\C-y":
+
+# Only press tab once
+set show-all-if-ambiguous on
+</syntaxhighlight>    
+  
+Remember to bind the .inputrc:  
+     bind ~/.inputrc
+----
+
+==Command-line Fuzzy Finder==
+  
+    https://github.com/junegunn/fzf  
+Will enable you to search your bash history commands selectively using only parts of your search string (no need for precise order as in normal control-r).  
+
+Or, said more elegantly by the developers themselves:    
+ 
+''It's an interactive Unix filter for command-line that can be used with any list; files, command history, processes, hostnames, bookmarks, git commits, etc.
+''  
+
+Can be added locally and on the servers.  
+
+= Easier Access to the servers =
+It is very strongly recommended that you make sure you remember your password (it is very easily forgotten when not used regularly).  
+
+----
+
+First setup a proxy in your ssh configuration files:  
+
+    ~/.ssh/config  
+
+You can just create it if it is not already there. In this file you can set
+up aliases that will forward you directly to the servers:
+
+# Setup direct access to tyche, nike, and scylla  
+In your config file add:  
+<syntaxhighlight lang="bash">
+Host tyche tyche.binf.ku.dk nike nike.binf.ku.dk scylla scylla.binf.ku.dk  
+
+ProxyCommand ssh -q login.binf.ku.dk "nc -w 1 %h %p"
+</syntaxhighlight>
+  
+It is also possible to add a similar ProxyCommmand to ssh directly to DeiC/fend via the binf servers:   
+<syntaxhighlight lang="bash">
+Host fend fend02.hpc.ku.dk
+     Hostname fend02.hpc.ku.dk
+     ProxyCommand ssh -q login.binf.ku.dk nc -q0 fend02.hpc.ku.dk 22
+</syntaxhighlight>
+
+After adding this to your configuration, you can ssh directly to the servers
+mentioned under Host, and it will automatically ssh through login.binf.ku.dk
+to these hosts. This also works with scp. So, for instance it is possible to:
+    ssh tyche
+or
+    scp nike:/storage0/wb/simulations/acbp/cs_profasi/initial_0.pdb .
+
+In addition, you can specify that ssh connections should always use X-forwarding,
+and to compress all data:
+<syntaxhighlight lang="bash">
+
+Host *
+Compression yes
+ForwardX11 yes
+</syntaxhighlight>  
+
+
+Finally, working with the servers can be greatly simplified if
+you set up an ssh-agent so that you only have to log in once, and that the password
+will then be remembered for the entire session. There are many sites on the internet
+explaining how to do this. It is particularly easy to set up on Macs, where ssh-agent
+is always running by default - on Linux and Windows, you might have to set a few
+additional things up. Here is a page describing how to set it up:
+    http://mah.everybody.org/docs/ssh
+
