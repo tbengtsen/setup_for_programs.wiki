@@ -20,15 +20,12 @@ Strongly recommended for organising multiple desktops
   Spectacle
 An excellent window manager.   
   https://github.com/eczarny/spectacle    
-
 ----
-
-  
 P.S. Tone would like it known that these are her settings and app-discoveries (and not Maher's)
 
 ==Better Clipboard==
 
-Install Jumpcut, which provides ''"clipboard buffering" — that is, access to text that you've cut or copied, even if you've subsequently cut or copied something else. The goal of Jumpcut's interface is to provide quick, natural, intuitive access to your clipboard's history'':
+Install Jumpcut, which provides "clipboard buffering" — that is, access to text that you've cut or copied, even if you've subsequently cut or copied something else. The goal of Jumpcut's interface is to provide quick, natural, intuitive access to your clipboard's history:
 
     http://jumpcut.sourceforge.net
 
@@ -42,35 +39,33 @@ Adding an .inputrc in your local/server homefolder will increase your efficieny:
    
 
 Here is a suggestion for content. This will among other things enable case-insensitive tabbing and using the up-arrow will show last similar command from history:   
-<syntaxhighlight lang="bash">
-set bell-style visible
-set horizontal-scroll-mode off
 
-set meta-flag on
-set convert-meta on
-set output-meta on
-set input-meta on
+     set bell-style visible
+     set horizontal-scroll-mode off
+     set meta-flag on
+     set convert-meta on
+     set output-meta on
+     set input-meta on
+     #case insensitive when tapping
+     set completion-ignore-case On
+     # key bindinds/shortcuts
+     "\e[3~":delete-char
+     "\C-[[D":        backward-char
+     "\C-[[C":        forward-char
+     "\e[1;3D":backward-word
+     "\e[1;3C":forward-word
+     "\e[1;9D":backward-word
+     "\e[1;9C":forward-word
+     "\M-\C-[[D":        backward-word
+     "\M-\C-[[C":        forward-word
+     "\M-[A":        history-search-backward
+     "\M-[B":        history-search-forward
+     "\C-y":
+     # Only press tab once
+     set show-all-if-ambiguous on
 
-#case insensitive when tapping
-set completion-ignore-case On
 
-"\e[3~":delete-char
-"\C-[[D":        backward-char
-"\C-[[C":        forward-char
-"\e[1;3D":backward-word
-"\e[1;3C":forward-word
-"\e[1;9D":backward-word
-"\e[1;9C":forward-word
-"\M-\C-[[D":        backward-word
-"\M-\C-[[C":        forward-word
-"\M-[A":        history-search-backward
-"\M-[B":        history-search-forward
-"\C-y":
 
-# Only press tab once
-set show-all-if-ambiguous on
-</syntaxhighlight>    
-  
 Remember to bind the .inputrc:  
      bind ~/.inputrc
 ----
@@ -81,7 +76,6 @@ Remember to bind the .inputrc:
 Will enable you to search your bash history commands selectively using only parts of your search string (no need for precise order as in normal control-r).  
 
 Or, said more elegantly by the developers themselves:    
- 
 ''It's an interactive Unix filter for command-line that can be used with any list; files, command history, processes, hostnames, bookmarks, git commits, etc.
 ''  
 
