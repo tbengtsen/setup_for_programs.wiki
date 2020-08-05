@@ -8,7 +8,7 @@ Page created By Frederikke Isa Marin - setup apps by Tone and Maher
 Voted the number 1 terminal in the Tone's office many years in a row.       
  https://www.iterm2.com
 
-==Layout (Desktop/window management)== 
+== Desktop management == 
     
   Totalspaces2  
 
@@ -16,7 +16,7 @@ Strongly recommended for organising multiple desktops
   https://totalspaces.binaryage.com
 
 ----
-
+== Window management == 
   Spectacle
 An excellent window manager.   
   https://github.com/eczarny/spectacle    
@@ -29,7 +29,9 @@ Install Jumpcut, which provides "clipboard buffering" — that is, access to tex
 
     http://jumpcut.sourceforge.net
 
-= Stuff to add in your terminal = 
+OR use CopyClip 2 for the same
+
+== Stuff to imporve in your terminal == 
 ==.inputrc==
 Adding an .inputrc in your local/server homefolder will increase your efficieny:   
  
