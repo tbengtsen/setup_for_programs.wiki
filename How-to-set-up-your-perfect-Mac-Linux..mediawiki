@@ -29,10 +29,13 @@ Install Jumpcut, which provides "clipboard buffering" — that is, access to tex
 
     http://jumpcut.sourceforge.net
 
-OR use CopyClip 2 for the same
 
-== Stuff to imporve in your terminal == 
-==.inputrc==
+OR use CopyClip from Appstore for the same (free)
+
+   CopyClip
+
+== Stuff to improve in your terminal == 
+=.inputrc=
 Adding an .inputrc in your local/server homefolder will increase your efficieny:   
  
   touch ~/.inputrc
