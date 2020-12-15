@@ -34,6 +34,15 @@ Jupyter works different than a script, it remembers variables even though you de
 
 <pre>%reset</pre>
 
+
+
+
+== Add kernels/conda environments to Jupiter == 
+Add conda environment to Jupiter lab kernel (have to be in environment when running)
+<pre>
+python -m ipykernel install --user --name <name> --display-name <display-name>
+</pre>
+
 == Showing molecules and trajectories in jupyter  ==
 Alexander Rose has developed a cool web interface for visualising molecules. It is used in connection with a python molecular trajectory reader such as MDTraj, MDAnalysis, or Molpx. 
 Here is an example: 
@@ -48,7 +57,7 @@ trj = md.load(sim_traj, top=top) # loads the xtc with the topology.
 view = nv.show_mdtraj( trj ) # create view in NGL 
 view.add_representation('cartoon', selection='protein', color='blue')
 
-#show a specific frame of the trajectory:
+#show a specific frame of the trajectory 
 frame = 125 
 view.add_trajectory ( trj [frame] )
 view.clear_representations(component=1) # remove default representation
