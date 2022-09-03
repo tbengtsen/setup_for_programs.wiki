@@ -1,8 +1,6 @@
 == Set Up  ==
 
-1)  Ensure you have Jupyter installed on the remoter server. It comes with Anaconda, so just install Anaconda or use mine at:
- <pre>/home/bengtsen/.local/bin/jupyter # at nike
-/groups/sbinlab/bengtsen/anaconda2/bin/jupyter # at fend </pre>
+1)  Ensure you have Jupyter installed on the remoter server. It comes with Anaconda, so just install 
 
 
 
